@@ -1,91 +1,50 @@
-# 🎧 Audio Cleaner for Adobe After Effects  
-*An open-source silence remover script panel for editors, built with  by EAT (Talha)*
+# Audio Cleaner for After Effects
 
----
+An open-source ExtendScript panel for Adobe After Effects that finds the silent parts of your audio and trims or isolates them on a video or still layer. Useful for interviews, voiceovers and tutorials where cutting out long silences by hand is tedious.
 
-## 🧠 What Is This?
+Made by EAT (Talha). I built it after studying existing silence-remover tools and ideas, with a simpler interface of my own. Credit to the tools that inspired the concept. This version is for public and educational use.
 
-**Audio Cleaner** is a dockable panel for Adobe After Effects that automatically detects silent parts in your audio and trims or isolates them from your video/still layers. It’s perfect for interviews, voiceovers, tutorials — or anywhere you're tired of editing out long awkward silences manually 😅
-Because sitting through silence is so 2020... 😴
+## Features
 
-I built this by learning from existing ideas and tools, then creating my own version with a simpler, customizable interface and clean integration into AE. All code is written and structured independently.
+- **Silence detection:** converts the comp audio to keyframes using After Effects' built-in "Convert Audio to Keyframes" command (the script tries the menu name in several languages), then reads the amplitude values.
+- **Adjustable threshold:** slider from 0 to 10, default 1.0, labelled "Silence Threshold (dB)".
+- **Audio padding:** slider from 0 to 60 frames, default 5, to avoid abrupt cuts.
+- **Modes**, selected with two checkboxes:
+  - Default: keep the sound, remove the silence (segments are re-sequenced so there are no gaps).
+  - **Keep Gaps:** cut the layer but do not ripple delete, so timing is preserved.
+  - **Invert:** keep the silent parts instead of the sound.
+  - Invert and Keep Gaps can be combined.
+- Segments are created as duplicated layers named `Segment_N` (or `Silent_Segment_N` in invert mode), and the work is wrapped in one undo group.
+- Panel window with instructions, sliders and a single "Start Cleaning" button.
 
----
+## How to use
 
-## ✨ Features (aka what this baby can do):
+1. Download `AudioCleaner_V1_by_EAT.jsx`.
+2. Open After Effects and open a composition that contains your video/still layer and an audio layer.
+3. Go to `File > Scripts > Run Script File...` and choose the `.jsx` file. The Audio Cleaner window opens (as a palette window).
+4. Select the video/still layer you want to trim. If none is selected, the top layer is used.
+5. Set the audio padding and silence threshold, and tick Keep Gaps and/or Invert if needed.
+6. Click **Start Cleaning**.
 
-- 🔇 **Silence Detection**: Automatically finds low-volume audio zones
-- 🎚️ **Adjustable Threshold**: Customize the dB level that counts as “silence”
-- 🧈 **Audio Padding**: Add frame buffers to avoid abrupt cuts
-- 🔄 **Multiple Modes**:
-  - Remove silence with ripple delete
-  - Isolate silence instead of sound
-  - Keep gaps (preserve timing, no ripple)
-- 🖼️ **Clean Dockable UI**: Works like any AE panel
+If something goes wrong, the script shows an error dialog; check that the comp has an audio layer and that a layer to edit is selected. You can undo the whole run with one Undo.
 
----
+## Project structure
 
-## 🔧 How to Use (Super Easy, I Promise)
+| File | Purpose |
+|---|---|
+| `AudioCleaner_V1_by_EAT.jsx` | The complete script: audio analysis, layer cutting and the UI |
+| `LICENSE` | MIT |
 
-1. **Download the script** (`AudioCleaner_V1_by_EAT.jsx`)
-2. Open **After Effects**
-3. Go to:  
-   `File > Scripts > Run Script File...`
-4. Select the `.jsx` file
-5. The **Audio Cleaner panel** will open — dock it anywhere
-6. Select the **video/still layer** you want to trim
-7. Make sure an **audio layer** exists in your composition
-8. Set your preferences:
-   - Silence threshold
-   - Frame padding
-   - Modes (invert, ripple-delete, etc.)
-9. Click **"Start Cleaning"** and let it do its thing 🎬
+## Roadmap
 
----
+Planned ideas from the author: documentation and a quick-start guide, a preview-before-cutting feature, and UI improvements.
 
-## 📢 Notes
+## Feedback
 
-This is a repurposed tool built from ideas and practices I studied online, but the code, UI, and logic are my own implementation.  
-No direct code was copied. This version is built for public and educational use only.
+Issues and pull requests are welcome. Feel free to fork it, report bugs or suggest features.
 
----
+## License
 
-## 🤡 Why I Made This
-I saw a bunch of cool silence-remover tools out there and thought:
+MIT, see [LICENSE](LICENSE).
 
-"Hey, I can totally make one with a funky UI and fewer bugs (hopefully)" 😅
-
-So I copied the concept (credit where it's due, y'all!) and baked my own version with love, coffee ☕, and mild stress 💀
-
-
----
-
-## 🗣️ Feedback? Suggestions?
-
-
-📣 Feedback? Ideas? Memes?
-Drop an issue or PR!
-Or reach out and say:
-
-“Yo Talha, this thing broke my comp”
-I’ll try not to cry 😭 and will fix it ASAP.
-
-Feel free to fork it, remix it, or tattoo it on your timeline.
-Just kidding. Or am I? 👀
-
-This is just the first version. I’m planning:
-- 📝 Documentation & quick-start guide
-- 👁️ Preview-before-cutting feature
-- 🖌️ UI & experience improvements
-
-Feel free to:
-- ⭐ Star it
-- 🛠️ Fork it
-- 🐞 Report bugs
-- 💡 Suggest features
-
-Drop an issue or comment — or hit me up on Reddit/Quora when I post it!
-
----
-
-## 🔗 https://github.com/noobhacker02/Audio-Cleaner-for-After-Effects/blob/main/AudioCleaner_V1_by_EAT.jsx
+Made by EAT - Talha (more like with AI).
